@@ -270,9 +270,6 @@ body.no-scroll{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.drawer,.backdrop,.filters,.view-switch,.ata-actions,.filter-actions{display:none!important}details>*{display:block!important}}
 </style>
-<style>
-.site-header .lead,.advisory p:not(.adv-title),.advisory details p,.note .note-body p,.note .note-body li,.drawer-minuta,.drawer-body p,.drawer-body dd,.item-desc{text-align:justify;text-justify:inter-word;}
-</style>
 <style id="opcao-a-adesao-css">
 .badge.b-check.b-adesao-ni{white-space:normal;text-align:left;max-width:100%;line-height:1.35}
 .f-adesao{grid-column:1 / -1}
@@ -280,6 +277,9 @@ body.no-scroll{overflow:hidden}
 .f-adesao .chk input{width:20px;height:20px;margin:0;accent-color:var(--navy);cursor:pointer}
 .f-adesao .chk .cnt{font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:0 7px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
 .f-adesao .chk:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+<style id="cggir-justify-css">
+.site-header .lead,.minuta-bar .minuta-extra,.advisory p:not(.adv-title),.advisory details p,.advisory li,.note .note-body p,.note .note-body li,.conv-title .nome,.item-desc,.ata-item-ref,.ata-org,.ata-org small,.conv-obj,.ata-obj,.drawer-minuta,.drawer-body p,.drawer-body dd,.dsec p,.dsec dd{text-align:justify !important;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;-ms-hyphens:auto;}
 </style>
 </head>
 <body>
@@ -313,8 +313,8 @@ body.no-scroll{overflow:hidden}
   </section>
 
   <section class="kpis" aria-label="Indicadores da seleção atual">
-    <div class="kpi"><div class="lbl">Convênios</div><div class="val num" id="kpi-conv">–</div><div class="sub" id="kpi-conv-sub"></div></div>
-    <div class="kpi"><div class="lbl">Itens do PAD não executados</div><div class="val num" id="kpi-itens">–</div><div class="sub" id="kpi-itens-sub"></div></div>
+    <div class="kpi"><div class="lbl">Quantidade de Convênios Impactados</div><div class="val num" id="kpi-conv">–</div><div class="sub" id="kpi-conv-sub"></div></div>
+    <div class="kpi"><div class="lbl">Quantidade de Itens não Executados</div><div class="val num" id="kpi-itens">–</div><div class="sub" id="kpi-itens-sub"></div></div>
     <div class="kpi"><div class="lbl">Oportunidades de ata</div><div class="val num" id="kpi-ops">–</div><div class="sub" id="kpi-ops-sub"></div></div>
     <div class="kpi k-dist"><div class="lbl">Distribuição por grau de correspondência</div>
       <div class="dist">
