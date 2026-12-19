@@ -315,7 +315,7 @@ body.no-scroll{overflow:hidden}
   <section class="kpis" aria-label="Indicadores da seleção atual">
     <div class="kpi"><div class="lbl">Quantidade de Convênios Impactados</div><div class="val num" id="kpi-conv">–</div><div class="sub" id="kpi-conv-sub"></div></div>
     <div class="kpi"><div class="lbl">Quantidade de Itens não Executados</div><div class="val num" id="kpi-itens">–</div><div class="sub" id="kpi-itens-sub"></div></div>
-    <div class="kpi"><div class="lbl">Quantidade de Oportunidades de Adesão</div><div class="val num" id="kpi-ops">–</div><div class="sub" id="kpi-ops-sub"></div></div>
+    <div class="kpi"><div class="lbl">Quantidade de Oportunidades</div><div class="val num" id="kpi-ops">–</div><div class="sub" id="kpi-ops-sub"></div></div>
     <div class="kpi k-dist"><div class="lbl">Distribuição por grau de correspondência</div>
       <div class="dist">
         <div class="d-alta"><span class="d-lbl">Alta</span><span class="d-val" id="kpi-alta">–</span></div>
@@ -524,11 +524,11 @@ function renderKpis(){
   const atas = new Set(filtered.map(r=>r.nr_controle_pncp)).size;
   const isFiltered = filtered.length!==SNAPSHOT.length;
   $('kpi-conv').textContent = convs.size;
-  $('kpi-conv-sub').textContent = isFiltered ? 'na seleção atual · '+new Set(SNAPSHOT.map(r=>r.nr_convenio)).size+' de '+TOTAL_CONVENIOS_PILOTO+' extraídos com ata' : 'de '+TOTAL_CONVENIOS_PILOTO+' extraídos com ata sinalizada';
+  $('kpi-conv-sub').textContent = isFiltered ? 'na seleção · de '+TOTAL_CONVENIOS_PILOTO+' convênios vigentes' : 'de '+TOTAL_CONVENIOS_PILOTO+' convênios vigentes';
   $('kpi-itens').textContent = itens.size;
-  $('kpi-itens-sub').textContent = isFiltered ? 'com ata na seleção · '+TOTAL_ITENS_COM_ATA+' de '+TOTAL_ITENS_ELEGIVEIS+' avaliados' : 'com ata sinalizada · de '+TOTAL_ITENS_ELEGIVEIS+' itens avaliados';
+  $('kpi-itens-sub').textContent = isFiltered ? 'na seleção · de '+TOTAL_ITENS_ELEGIVEIS+' itens avaliados' : 'de '+TOTAL_ITENS_ELEGIVEIS+' itens avaliados';
   $('kpi-ops').textContent = filtered.length;
-  $('kpi-ops-sub').textContent = atas + (atas===1?' ata distinta':' atas distintas') + (isFiltered?' na seleção':' · registros sinalizados');
+  $('kpi-ops-sub').textContent = 'em '+atas+(atas===1?' Ata de Registro de Preços':' Atas de Registro de Preços')+(isFiltered?' na seleção':'');
   $('kpi-alta').textContent = c['Alta']; $('kpi-media').textContent = c['Média']; $('kpi-baixa').textContent = c['Baixa'];
 }
 function renderPillCounts(){
