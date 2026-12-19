@@ -351,6 +351,25 @@ details.conv .conv-body{background:#F0F4FA;padding:10px 12px 14px;}
 details.conv li.ata,details.conv li.ata.ata-baixa{background:#FFFFFF;border:1px solid #B7C6DC;box-shadow:0 2px 6px rgba(15,45,92,.09);}
 @media (max-width:639px){details.conv .item .atas{padding:8px 8px 10px;}details.conv .conv-body{padding:8px 8px 10px;}}
 </style>
+<style id="cggir-ata-compact-css">
+.ata-list{gap:8px;}
+details.conv li.ata,.mobile-cards li.ata{padding:10px 12px;gap:6px;}
+.ata-badges-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;}
+.ata-badges-top .badge{padding:2px 7px;font-size:11.5px;line-height:1.25;}
+.ata-org{margin-top:3px !important;line-height:1.25;}
+.ata-org .ata-org-nome{font-size:13.5px;line-height:1.25;}
+.ata-org small.ata-org-l1{margin-top:2px;gap:5px;font-size:12px;line-height:1.25;}
+.ata-org small.ata-org-l1 .flag-circ{width:18px;height:18px;}
+.ata-org small.ata-org-l2{margin-top:1px;font-size:11.5px;line-height:1.25;}
+.ata-grid{row-gap:6px;column-gap:10px;padding-top:6px;}
+.ata-grid .k{font-size:11px;line-height:1.2;}
+.ata-grid .v{font-size:14px;line-height:1.25;}
+.ata-grid .badge{padding:2px 7px;font-size:12px;line-height:1.2;}
+.ata-side{gap:6px;}
+.ata-foot{gap:4px;}
+.ata-actions{gap:6px;}
+.ata-actions .btn{min-height:36px;padding:5px 12px;font-size:13px;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -696,14 +715,14 @@ function ataCard(r, head){
   const v = vigenciaInfo(r), va = variacao(r);
   const headHtml = head ? '<div class="ata-item-ref" style="font-weight:700;color:var(--navy);overflow-wrap:anywhere;margin-top:4px"><span class="badge b-uf" style="margin-right:4px">'+esc(r.nr_convenio)+'/'+esc(r.uf_convenente)+'</span>'+esc(r.descricao_item_pad)+'</div>' : '';
   return '<li class="ata'+(r.grau_correspondencia==='Baixa'?' ata-baixa':'')+'">'+
-    '<div class="ata-top"><div>'+grauBadge(r.grau_correspondencia)+headHtml+'<div class="ata-org" style="margin-top:4px"><span class="ata-org-nome">'+esc(r.orgao_gerenciador)+'</span>'+'<small class="ata-org-l1">'+bandeiraGerenciador(r)+'<span>'+esc(cap(r.esfera_gerenciador))+' / '+esc(ufExibicaoGerenciador(r))+'</span></small>'+'<small class="ata-org-l2">PNCP '+esc(r.nr_controle_pncp)+'</small></div></div></div>'+
+    '<div class="ata-top"><div><div class="ata-badges-top">'+grauBadge(r.grau_correspondencia)+adesaoBadge(r)+'</div>'+headHtml+'<div class="ata-org" style="margin-top:4px"><span class="ata-org-nome">'+esc(r.orgao_gerenciador)+'</span>'+'<small class="ata-org-l1">'+bandeiraGerenciador(r)+'<span>'+esc(cap(r.esfera_gerenciador))+' / '+esc(ufExibicaoGerenciador(r))+'</span></small>'+'<small class="ata-org-l2">PNCP '+esc(r.nr_controle_pncp)+'</small></div></div></div>'+
     '<div class="ata-grid">'+
       '<div><span class="k">Valor unit. PAD</span><span class="v">'+fmtBRL(r.valor_unit_pad)+'</span></div>'+
       '<div><span class="k">Preço homologado</span><span class="v">'+fmtBRL(r.preco_homologado)+'</span> <span class="k" style="display:inline">/ '+esc(r.unidade_fornecimento)+'</span></div>'+
       '<div><span class="k">Variação (ARP × PAD)</span>'+va.html+'</div>'+
       '<div><span class="k">Vigência até</span><span class="v">'+v.texto+'</span>'+v.extra+'</div>'+
     '</div>'+
-    '<div class="ata-side"><div class="ata-foot">'+adesaoBadge(r)+precoAlertas(r)+'</div>'+
+    '<div class="ata-side">'+(precoAlertas(r)?'<div class="ata-foot">'+precoAlertas(r)+'</div>':'')+
     '<div class="ata-actions"><button type="button" class="btn" data-detail="'+r.__i+'" aria-haspopup="dialog">Ver detalhes<span class="sr-only"> da ARP '+esc(r.nr_controle_pncp)+'</span></button><a class="btn" href="'+esc(r.link_ata_oficial)+'" target="_blank" rel="noopener noreferrer">Abrir no PNCP<span class="sr-only"> (ARP '+esc(r.nr_controle_pncp)+', abre em nova aba)</span></a></div></div>'+
   '</li>';
 }
