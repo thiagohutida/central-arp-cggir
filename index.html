@@ -387,6 +387,10 @@ details.conv li.ata,.mobile-cards li.ata{padding:10px 12px;gap:6px;}
 .view-switch button svg{width:15px;height:15px;flex:none;}
 .view-switch button[aria-selected=true],.view-switch button[aria-pressed=true],.view-switch button.active{background:#0F2D5C;color:#FFFFFF;font-weight:600;border-radius:7px;box-shadow:0 1px 3px rgba(15,45,92,.22);}
 </style>
+<style id="cggir-ata-alerts-css">
+.vig-dias{font-size:11px;font-weight:500;color:#9A5B13;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.b-price-warn{font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:6px;line-height:1.3;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -670,7 +674,7 @@ function vigenciaInfo(r){
   const d = daysBetween(REF_DATE, r.vigencia_fim);
   let extra='';
   if(d < 0) extra = ' <span class="badge b-alert">Vigência encerrada</span>';
-  else if(r.vigencia_fim <= LIMITE_60) extra = ' <span class="badge b-alert" title="Vence em até 60 dias">Vence em '+d+(d===1?' dia':' dias')+'</span>';
+  else if(r.vigencia_fim <= LIMITE_60) extra = ' <span class="vig-dias" title="Vence em até 60 dias">('+d+(d===1?' dia':' dias')+')</span>';
   return { texto: fmtDate(r.vigencia_fim), extra: extra, dias: d };
 }
 function variacao(r){
@@ -684,7 +688,7 @@ function variacao(r){
 }
 function precoAlertas(r){
   const ratio = Number(r.valor_unit_pad)>0 ? Number(r.preco_homologado)/Number(r.valor_unit_pad) : 1;
-  return (ratio<0.5||ratio>1.5) ? '<span class="badge b-alert">Fora da faixa 0,5x–1,5x do PAD</span>' : '';
+  return (ratio<0.5||ratio>1.5) ? '<span class="badge b-alert b-price-warn">Preço muito distante do PAD — conferir item e unidade</span>' : '';
 }
 
 /* ---------- Visão agrupada ---------- */
