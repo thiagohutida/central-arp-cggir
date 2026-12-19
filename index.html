@@ -370,6 +370,14 @@ details.conv li.ata,.mobile-cards li.ata{padding:10px 12px;gap:6px;}
 .ata-actions{gap:6px;}
 .ata-actions .btn{min-height:36px;padding:5px 12px;font-size:13px;}
 </style>
+<style id="cggir-ata-typo-css">
+.ata-grid .k{font-size:10.5px;line-height:1.2;}
+.ata-grid .v{font-size:12.5px;font-weight:600;line-height:1.25;}
+.ata-grid .ata-unit{font-size:10.5px;font-weight:400;}
+.ata-grid .badge{padding:1px 6px;font-size:11px;line-height:1.2;}
+.ata-actions .btn{min-height:28px;padding:3px 10px;font-size:12px;font-weight:500;border:1px solid #D5DFEE;background:#F8FAFD;color:#1E4E8C;box-shadow:none;}
+.ata-actions .btn:hover{background:#EDF3FB;border-color:#B7C8E2;color:#0F2D5C;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -711,14 +719,33 @@ function bandeiraUfConvenio(uf){
   if(!src) return '';
   return '<img class="flag-ger" src="'+src+'" alt="" width="20" height="20" loading="lazy" decoding="async">';
 }
+const PT_LOWER=new Set(['de','da','do','das','dos','e','em','para','por','com','a','o','as','os','ao','à','no','na','nos','nas']);
+const PT_SIGLAS=new Set(['SEJUSP','SEAP','SENAPPEN','MJSP','SESP','SESED','SEDS','SEAD','SEPLAG','SECCOMPRAS','SEFAZ','SEGOV','SES','SED','SEDUC','PM','PC','CBM','DETRAN','IAGRO','AGEPEN','IAPEN','DGAP','EBSERH','FUPESC','IMBEL','UNIFAL','UFRB','PNCP','UF','BR','AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO','I','II','III','IV','V','VI','VII','VIII','IX','X']);
+function fmtOrgao(s){
+  if(!s) return '';
+  let t = String(s).trim().replace(/\s+/g,' ').replace(/\s+-([A-Z0-9]{2,})/g,' - $1');
+  return t.split(' ').map((tok,idx)=>{
+    if(tok==='-'||tok==='/') return tok;
+    const parts = tok.split('-');
+    return parts.map((part,pi)=>{
+      const m = part.match(/^([^A-Za-zÀ-ÿ0-9]*)([A-Za-zÀ-ÿ0-9]+)([^A-Za-zÀ-ÿ0-9]*)$/);
+      if(!m) return part;
+      const [,pre,w,suf]=m, up=w.toUpperCase(), lo=w.toLowerCase();
+      if(PT_SIGLAS.has(up)) return pre+up+suf;
+      if((idx>0||pi>0) && PT_LOWER.has(lo)) return pre+lo+suf;
+      return pre+lo.charAt(0).toUpperCase()+lo.slice(1)+suf;
+    }).join('-');
+  }).join(' ');
+}
+function fmtUnidade(s){ return s ? String(s).trim().toLowerCase() : ''; }
 function ataCard(r, head){
   const v = vigenciaInfo(r), va = variacao(r);
   const headHtml = head ? '<div class="ata-item-ref" style="font-weight:700;color:var(--navy);overflow-wrap:anywhere;margin-top:4px"><span class="badge b-uf" style="margin-right:4px">'+esc(r.nr_convenio)+'/'+esc(r.uf_convenente)+'</span>'+esc(r.descricao_item_pad)+'</div>' : '';
   return '<li class="ata'+(r.grau_correspondencia==='Baixa'?' ata-baixa':'')+'">'+
-    '<div class="ata-top"><div><div class="ata-badges-top">'+grauBadge(r.grau_correspondencia)+adesaoBadge(r)+'</div>'+headHtml+'<div class="ata-org" style="margin-top:4px"><span class="ata-org-nome">'+esc(r.orgao_gerenciador)+'</span>'+'<small class="ata-org-l1">'+bandeiraGerenciador(r)+'<span>'+esc(cap(r.esfera_gerenciador))+' / '+esc(ufExibicaoGerenciador(r))+'</span></small>'+'<small class="ata-org-l2">PNCP '+esc(r.nr_controle_pncp)+'</small></div></div></div>'+
+    '<div class="ata-top"><div><div class="ata-badges-top">'+grauBadge(r.grau_correspondencia)+adesaoBadge(r)+'</div>'+headHtml+'<div class="ata-org" style="margin-top:4px"><span class="ata-org-nome">'+esc(fmtOrgao(r.orgao_gerenciador))+'</span>'+'<small class="ata-org-l1">'+bandeiraGerenciador(r)+'<span>'+esc(cap(r.esfera_gerenciador))+' / '+esc(ufExibicaoGerenciador(r))+'</span></small>'+'<small class="ata-org-l2">PNCP '+esc(r.nr_controle_pncp)+'</small></div></div></div>'+
     '<div class="ata-grid">'+
       '<div><span class="k">Valor unit. PAD</span><span class="v">'+fmtBRL(r.valor_unit_pad)+'</span></div>'+
-      '<div><span class="k">Preço homologado</span><span class="v">'+fmtBRL(r.preco_homologado)+'</span> <span class="k" style="display:inline">/ '+esc(r.unidade_fornecimento)+'</span></div>'+
+      '<div><span class="k">Preço homologado</span><span class="v">'+fmtBRL(r.preco_homologado)+'</span> <span class="k ata-unit" style="display:inline">/ '+esc(fmtUnidade(r.unidade_fornecimento))+'</span></div>'+
       '<div><span class="k">Variação (ARP × PAD)</span>'+va.html+'</div>'+
       '<div><span class="k">Vigência até</span><span class="v">'+v.texto+'</span>'+v.extra+'</div>'+
     '</div>'+
@@ -804,7 +831,7 @@ function rowHtml(r){
     '<td><b>'+esc(r.nr_convenio)+'</b> <span class="badge b-uf">'+esc(r.uf_convenente)+'</span><span class="sub">'+esc(r.convenente)+'</span></td>'+
     '<td><b>'+esc(r.descricao_item_pad)+'</b><span class="sub">'+esc(r.catmat_pdm_atribuido)+' · Qtd. '+fmtNum(r.qtd_pad_total)+'</span></td>'+
     '<td>'+grauBadge(r.grau_correspondencia)+'</td>'+
-    '<td>'+esc(r.orgao_gerenciador)+'<span class="sub">'+esc(cap(r.esfera_gerenciador))+' / '+esc(r.uf_gerenciador)+' · <a href="'+esc(r.link_ata_oficial)+'" target="_blank" rel="noopener noreferrer">'+esc(r.nr_controle_pncp)+'</a></span></td>'+
+    '<td>'+esc(fmtOrgao(r.orgao_gerenciador))+'<span class="sub">'+esc(cap(r.esfera_gerenciador))+' / '+esc(r.uf_gerenciador)+' · <a href="'+esc(r.link_ata_oficial)+'" target="_blank" rel="noopener noreferrer">'+esc(r.nr_controle_pncp)+'</a></span></td>'+
     '<td class="r num">'+fmtBRL(r.valor_unit_pad)+'</td>'+
     '<td class="r num"><b>'+fmtBRL(r.preco_homologado)+'</b><span class="sub">'+esc(r.unidade_fornecimento)+'</span></td>'+
     '<td class="r">'+va.html+(precoAlertas(r)?'<span class="sub">'+precoAlertas(r)+'</span>':'')+'</td>'+
@@ -884,7 +911,7 @@ function openDrawer(i, trigger){
     '<section class="dsec"><h3>Dados da ARP</h3><dl class="dl">'+
       dlRow('Nº de controle PNCP', esc(r.nr_controle_pncp))+
       dlRow('Link oficial da ARP', link)+
-      dlRow('Órgão gerenciador', esc(r.orgao_gerenciador))+
+      dlRow('Órgão gerenciador', esc(fmtOrgao(r.orgao_gerenciador)))+
       dlRow('Esfera do gerenciador', esc(cap(r.esfera_gerenciador)))+
       dlRow('UF do gerenciador', esc(r.uf_gerenciador))+
       dlRow('Vigência até', v.texto+v.extra)+
