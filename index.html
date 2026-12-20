@@ -439,6 +439,39 @@ details.conv li.ata,.mobile-cards li.ata{padding:10px 12px;gap:6px;}
   .site-header .hdr-lead,.site-header .lead.hdr-lead{width:100% !important;max-width:none !important;text-align:justify !important;text-align-last:left;hyphens:none !important;-webkit-hyphens:none !important;}
 }
 </style>
+<style id="cggir-elevacao-tatil-css">
+/* 1. Quadro azul-marinho: iluminação sutil no topo + borda interna */
+.site-header{background-color:#071D41;background-image:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.075) 0%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#0B2752 0%,#071D41 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.18);}
+/* 1b. Selo branco da Logo 3C: sombra em camadas, emblema levemente elevado */
+.site-header .hdr-simbolo-3c svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.28)) drop-shadow(0 3px 6px rgba(0,0,0,.22));}
+/* 2. Cartões de KPI e cartões de ARP: elevação em duas camadas + borda superior iluminada */
+.kpi{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(7,29,65,.05),0 4px 10px rgba(7,29,65,.06);transition:transform .16s ease,box-shadow .16s ease;}
+.ata,details.conv li.ata,details.conv li.ata.ata-baixa,.mobile-cards li.ata{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(7,29,65,.05),0 3px 8px rgba(15,45,92,.07);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;}
+@media (hover:hover){
+  .kpi:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 4px rgba(7,29,65,.06),0 8px 18px rgba(7,29,65,.09);}
+  .ata:hover,details.conv li.ata:hover,details.conv li.ata.ata-baixa:hover,.mobile-cards li.ata:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #FFFFFF,0 2px 4px rgba(7,29,65,.06),0 8px 16px rgba(15,45,92,.10);}
+}
+/* 3. Botões, abas de modo e botões discretos dos cartões: relevo tátil sutil */
+.btn,.btn-more-atas,.filters-toggle,.pagination .pg-btns button{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 0 rgba(7,29,65,.10),0 1px 2px rgba(7,29,65,.06);transition:transform .08s ease,box-shadow .12s ease,background-color .12s ease,border-color .12s ease;}
+.btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 0 rgba(7,29,65,.28),0 1px 2px rgba(7,29,65,.12);}
+.ata-actions .btn{box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 rgba(15,45,92,.10),0 1px 2px rgba(15,45,92,.05);}
+.view-switch{box-shadow:inset 0 1px 2px rgba(7,29,65,.08);}
+.view-switch button{transition:transform .08s ease,box-shadow .12s ease,background-color .15s ease,color .15s ease;}
+.view-switch button[aria-selected=true],.view-switch button[aria-pressed=true],.view-switch button.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 0 rgba(7,29,65,.35),0 2px 4px rgba(15,45,92,.20);}
+.btn:active,.btn-more-atas:active,.filters-toggle:active,.pagination .pg-btns button:active,.ata-actions .btn:active,.view-switch button:active,.icon-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(7,29,65,.16);}
+.btn[disabled]:active{transform:none;}
+/* 4. Cabeçalho dos blocos de Convênio e painel de filtros: profundidade de camada */
+details.conv{box-shadow:0 1px 2px rgba(7,29,65,.06),0 6px 16px rgba(7,29,65,.09);}
+details.conv>summary{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(7,29,65,.18);}
+details.conv .item{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(15,45,92,.05);}
+.filters{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(7,29,65,.05),0 4px 10px rgba(7,29,65,.05);}
+/* Acessibilidade: sem transições/translações quando o sistema pede menos movimento */
+@media (prefers-reduced-motion:reduce){
+  .kpi,.ata,details.conv li.ata,.mobile-cards li.ata,.btn,.btn-more-atas,.filters-toggle,.pagination .pg-btns button,.ata-actions .btn,.view-switch button,.icon-btn{transition:none !important;}
+  .kpi:hover,.ata:hover,details.conv li.ata:hover,.mobile-cards li.ata:hover,.btn:active,.btn-more-atas:active,.filters-toggle:active,.pagination .pg-btns button:active,.ata-actions .btn:active,.view-switch button:active,.icon-btn:active{transform:none !important;}
+}
+@media print{.kpi,.ata,details.conv li.ata,.btn,.view-switch button,details.conv,details.conv>summary,.filters{box-shadow:none !important;}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
